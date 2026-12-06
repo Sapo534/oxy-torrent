@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="AdwApplicationWindow" id="window">
+    <property name="title">Oxy-Torrent</property>
+    <property name="default-width">950</property>
+    <property name="default-height">650</property>
+    <property name="content">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar">
+            <property name="title-widget">
+              <object class="AdwViewSwitcher">
+                <property name="stack">main_stack</property>
+                <property name="policy">wide</property>
+              </object>
+            </property>
+            <child type="end">
+              <object class="GtkButton" id="add_torrent">
+                <property name="label">Add Torrent</property>
+                <property name="icon-name">list-add-symbolic</property>
+                <property name="tooltip-text">Add a .torrent file</property>
+                <property name="css-classes">suggested-action</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <property name="content">
+          <object class="AdwViewStack" id="main_stack">
+            <property name="visible-child-name">downloads</property>
+            <child>
+              <object class="AdwViewStackPage">
+                <property name="name">downloads</property>
+                <property name="title">Downloads</property>
+                <property name="icon-name">folder-download-symbolic</property>
+                <property name="child">
+                  <object class="GtkStack" id="downloads_stack">
+                    <child>
+                      <object class="AdwStatusPage" id="empty_page">
+                        <property name="title">No downloads yet</property>
+                        <property name="description">Add a .torrent file to start downloading.</property>
+                        <property name="icon-name">folder-download-symbolic</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkScrolledWindow" id="torrent_scroller">
+                        <property name="vexpand">true</property>
+                        <child>
+                          <object class="GtkListBox" id="torrent_list">
+                            <property name="selection-mode">none</property>
+                            <property name="show-separators">true</property>
+                            <property name="valign">start</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwViewStackPage">
+                <property name="name">settings</property>
+                <property name="title">Settings</property>
+                <property name="icon-name">emblem-system-symbolic</property>
+                <property name="child">
+                  <object class="AdwPreferencesPage">
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title">Storage</property>
+                        <child>
+                          <object class="AdwActionRow" id="download_dir_row">
+                            <property name="title">Download directory</property>
+                            <property name="subtitle">downloads</property>
+                            <child type="suffix">
+                              <object class="GtkButton" id="change_dir_button">
+                                <property name="label">Change</property>
+                                <property name="valign">center</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title">Appearance</property>
+                        <child>
+                          <object class="AdwActionRow">
+                            <property name="title">Dark theme</property>
+                            <property name="subtitle">Use a dark colour scheme</property>
+                            <child type="suffix">
+                              <object class="GtkSwitch" id="theme_switch">
+                                <property name="valign">center</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </child>
+          </object>
+        </property>
+      </object>
+    </property>
+  </object>
+</interface>

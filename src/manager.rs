@@ -2,7 +2,15 @@ use std::sync::atomic::AtomicBool;
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
 
-use crate::TorrentUiData;
+/// Immutable snapshot of a torrent, consumed by the UI.
+pub struct TorrentSnapshot {
+    pub id: u32,
+    pub name: String,
+    pub progress: f32,
+    pub speed: String,
+    pub peers: usize,
+    pub status: &'static str,
+}
 
 /// Shared mutable state of the application, owned by the UI and worker tasks.
 pub struct AppState {
@@ -62,8 +70,8 @@ impl DownloadManager {
         *last_time = now;
     }
 
-    /// Snapshot of this torrent for the Slint list view.
-    pub fn get_ui_data(&self) -> TorrentUiData {
+    /// Snapshot of this torrent for the UI list.
+    pub fn get_ui_data(&self) -> TorrentSnapshot {
         let finished = *self.finished_count.lock().unwrap();
         let is_done = finished >= self.total_pieces;
         let progress = if self.total_pieces == 0 {
@@ -78,21 +86,17 @@ impl DownloadManager {
         };
         let peers = *self.peer_count.lock().unwrap();
 
-        TorrentUiData {
-            id: self.id as i32,
-            name: self.file_name.clone().into(),
+        TorrentSnapshot {
+            id: self.id,
+            name: self.file_name.clone(),
             progress,
             speed: if speed > 1024 * 1024 {
-                format!("{:.2} MB/s", speed as f32 / 1024.0 / 1024.0).into()
+                format!("{:.2} MB/s", speed as f32 / 1024.0 / 1024.0)
             } else {
-                format!("{:.2} KB/s", speed as f32 / 1024.0).into()
+                format!("{:.2} KB/s", speed as f32 / 1024.0)
             },
-            peers: format!("{peers}").into(),
-            status: if is_done {
-                "Ready".into()
-            } else {
-                "Downloading".into()
-            },
+            peers,
+            status: if is_done { "Ready" } else { "Downloading" },
         }
     }
 }
