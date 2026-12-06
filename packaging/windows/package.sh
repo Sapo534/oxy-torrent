@@ -67,7 +67,7 @@ done
 # Launcher: builds a portable loaders cache on first run and starts the app.
 cat > "$STAGE/oxy-torrent.bat" <<'EOF'
 @echo off
-setlocal
+setlocal enabledelayedexpansion
 cd /d "%~dp0"
 set "APP_DIR=%~dp0"
 set "PATH=%APP_DIR%;%PATH%"
@@ -76,7 +76,9 @@ set "GDK_PIXBUF_MODULEDIR=%APP_DIR%lib\gdk-pixbuf-2.0\2.10.0\loaders"
 set "GDK_PIXBUF_MODULE_FILE=%APP_DIR%lib\gdk-pixbuf-2.0\2.10.0\loaders.cache"
 if not exist "%GDK_PIXBUF_MODULE_FILE%" (
   if exist "%APP_DIR%gdk-pixbuf-query-loaders.exe" (
-    "%APP_DIR%gdk-pixbuf-query-loaders.exe" "%GDK_PIXBUF_MODULEDIR%\*.dll" > "%GDK_PIXBUF_MODULE_FILE%" 2>nul
+    set "LOADERS="
+    for %%f in ("%GDK_PIXBUF_MODULEDIR%\*.dll") do set LOADERS=!LOADERS! "%%~ff"
+    "%APP_DIR%gdk-pixbuf-query-loaders.exe" !LOADERS! > "%GDK_PIXBUF_MODULE_FILE%" 2>nul
   )
 )
 start "" "%APP_DIR%oxy-torrent.exe"
