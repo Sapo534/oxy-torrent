@@ -46,6 +46,9 @@ fn build_window(app: &adw::Application, state: Arc<AppState>, handle: tokio::run
     let window: adw::ApplicationWindow = builder.object("window").expect("missing window");
     window.set_application(Some(app));
 
+    let main_stack: adw::ViewStack = builder.object("main_stack").expect("missing main_stack");
+    main_stack.set_visible_child_name("downloads");
+
     let list: gtk::ListBox = builder.object("torrent_list").expect("missing torrent_list");
     let stack: gtk::Stack = builder
         .object("downloads_stack")

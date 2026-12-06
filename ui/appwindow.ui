@@ -26,7 +26,6 @@
         </child>
         <property name="content">
           <object class="AdwViewStack" id="main_stack">
-            <property name="visible-child-name">downloads</property>
             <child>
               <object class="AdwViewStackPage">
                 <property name="name">downloads</property>
