@@ -4,19 +4,22 @@
 A minimalist, high-performance native torrent client written in Rust.
 
 ### Features:
-- **Native GUI**: Fast and lightweight interface powered by **Slint** (Windows 11 Fluent style).
-- **Pipelining**: Optimized request queue (32 blocks) for maximum bandwidth saturation.
+- **Native GUI**: Fast and lightweight interface powered by **GTK4** and **libadwaita**.
+- **Pipelining**: Optimized request queue (12 blocks) for maximum bandwidth saturation.
 - **Multi-threaded Engine**: Parallel chunk downloads from multiple peers.
 - **UDP & HTTP Support**: Compatible with modern UDP trackers (BEP 15) and classic HTTP trackers.
 - **Session Persistence**: Automatically remembers and restores your downloads after restart.
 - **File Resume**: Smart integrity check (SHA-1) to resume partial downloads without losing data.
-- **Theme Support**: Includes both Dark and Light modes.
+- **Theme Support**: Manual Dark and Light modes.
+
+### Requirements:
+- Rust toolchain
+- GTK4 and libadwaita development files (e.g. `gtk4 libadwaita` on Arch, `libgtk-4-dev libadwaita-1-dev` on Debian/Ubuntu)
 
 ### How to run:
-1. Download the latest `oxy-torrent.exe` from **Releases**.
-2. Launch the application.
-3. Go to **Settings** to select your download directory.
-4. Use the **"Add Torrent"** button or drag-and-drop a `.torrent` file into the window.
+1. Run `cargo run --release`.
+2. Go to **Settings** to select your download directory.
+3. Press **Add Torrent** and pick a `.torrent` file.
 
 ## Development Notes 🤖💻
 
