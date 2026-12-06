@@ -9,6 +9,9 @@ use crate::BoxError;
 /// Peer id announced to trackers and used in handshakes.
 pub const PEER_ID: &[u8; 20] = b"-RT0001-123456789012";
 
+/// User agent sent to HTTP trackers. Some trackers reject requests without one.
+pub const USER_AGENT: &str = "Oxy-Torrent/0.3.0";
+
 const CONNECT_MAGIC: u64 = 0x41727101980;
 const MAX_PEERS: usize = 2000;
 
@@ -123,7 +126,10 @@ pub async fn announce_http(
         urlencoding::encode_binary(PEER_ID),
     );
 
-    let body = reqwest::get(&request)
+    let client = reqwest::Client::builder().user_agent(USER_AGENT).build()?;
+    let body = client
+        .get(&request)
+        .send()
         .await?
         .error_for_status()?
         .bytes()
